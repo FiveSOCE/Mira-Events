@@ -1,7 +1,7 @@
 name: MiraEvents
 version: ${version}
 main: com.mira.events.MiraEventsPlugin
-api-version: '1.21'
+api-version: '1.18'
 authors: [FiveS]
 description: Central Mira event, announcement and safe restart scheduler.
 depend: [MiraCore]
