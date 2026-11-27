@@ -67,7 +67,7 @@ public final class MiraEventsPlugin extends JavaPlugin implements TabExecutor, M
 
         long ticks = Math.max(1L, getConfig().getLong("tick-seconds", 1L)) * 20L;
         Bukkit.getScheduler().runTaskTimer(this, this::tick, ticks, ticks);
-        getLogger().info("MiraEvents v" + getPluginMeta().getVersion() + " enabled with " + definitions.size() + " event definition(s).");
+        getLogger().info("MiraEvents v" + getDescription().getVersion() + " enabled with " + definitions.size() + " event definition(s).");
     }
 
     @Override
@@ -437,7 +437,7 @@ public final class MiraEventsPlugin extends JavaPlugin implements TabExecutor, M
     private final class EventsExpansion extends PlaceholderExpansion {
         @Override public String getIdentifier() { return "miraevents"; }
         @Override public String getAuthor() { return "FiveS"; }
-        @Override public String getVersion() { return getPluginMeta().getVersion(); }
+        @Override public String getVersion() { return getDescription().getVersion(); }
         @Override public boolean persist() { return true; }
         @Override public String onRequest(OfflinePlayer player, String params) {
             String lower = params.toLowerCase(Locale.ROOT);
