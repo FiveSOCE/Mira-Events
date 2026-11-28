@@ -437,7 +437,7 @@ public final class MiraEventsPlugin extends JavaPlugin implements TabExecutor, M
     private final class EventsExpansion extends PlaceholderExpansion {
         @Override public String getIdentifier() { return "miraevents"; }
         @Override public String getAuthor() { return "FiveS"; }
-        @Override public String getVersion() { return getDescription().getVersion(); }
+        @Override public String getVersion() { return MiraEventsPlugin.this.getDescription().getVersion(); }
         @Override public boolean persist() { return true; }
         @Override public String onRequest(OfflinePlayer player, String params) {
             String lower = params.toLowerCase(Locale.ROOT);
