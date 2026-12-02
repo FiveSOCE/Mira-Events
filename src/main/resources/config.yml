@@ -1,7 +1,7 @@
 tick-seconds: 1
 
 messages:
-  prefix: '&5&lMira &8>> &r'
+  prefix: '&5&lValkyria &8>> &r'
   countdown: "&e%event% &7starts in &f%seconds%s&7."
   started: "&a%event% &7has started!"
   ended: "&c%event% &7has ended."

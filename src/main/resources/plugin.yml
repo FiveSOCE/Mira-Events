@@ -1,20 +1,31 @@
-name: MiraEvents
+name: ValkyriaEvents
+provides: [MiraEvents]
 version: ${version}
-main: com.mira.events.MiraEventsPlugin
+main: com.valkyria.events.ValkyriaEventsPlugin
 api-version: '1.21'
 authors: [FiveS]
-description: Central Mira event, announcement and safe restart scheduler.
+description: Central Valkyria event, announcement and safe restart scheduler.
 depend: [MiraCore]
 softdepend: [PlaceholderAPI, MiraShop, MiraKits, MiraItems, MiraTags, MiraCrates, MiraPinata, MiraNPC]
 
 commands:
-  miraevent:
-    description: MiraEvents administration and status.
-    aliases: [mevent, mevents]
-    usage: /mevent <list|info|start|stop|announce|restart|reload>
+  valkyriaevent:
+    description: ValkyriaEvents administration and status.
+    aliases: [miraevent, mevent, mevents, valkyriaevents]
+    usage: /valkyriaevent <list|info|start|stop|announce|restart|reload>
 
 permissions:
   miraevents.use:
     default: true
   miraevents.admin:
     default: op
+
+  valkyriaevents.use:
+    default: false
+    children:
+      miraevents.use: true
+
+  valkyriaevents.admin:
+    default: false
+    children:
+      miraevents.admin: true

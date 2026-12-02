@@ -28,7 +28,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
-public final class MiraEventsPlugin extends JavaPlugin implements TabExecutor, MiraEventsApi {
+public class MiraEventsPlugin extends JavaPlugin implements TabExecutor, MiraEventsApi {
     private final Map<String, EventDef> definitions = new LinkedHashMap<>();
     private MiraCore core;
     private final Map<String, RuntimeState> states = new HashMap<>();
@@ -54,7 +54,7 @@ public final class MiraEventsPlugin extends JavaPlugin implements TabExecutor, M
         modifiers = new EventModifierService(this);
         getServer().getPluginManager().registerEvents(modifiers, this);
 
-        var command = Objects.requireNonNull(getCommand("miraevent"), "miraevent command missing");
+        var command = Objects.requireNonNull(getCommand("valkyriaevent"), "miraevent command missing");
         command.setExecutor(this);
         command.setTabCompleter(this);
         getServer().getServicesManager().register(MiraEventsApi.class, this, this, ServicePriority.Normal);
@@ -67,7 +67,7 @@ public final class MiraEventsPlugin extends JavaPlugin implements TabExecutor, M
 
         long ticks = Math.max(1L, getConfig().getLong("tick-seconds", 1L)) * 20L;
         Bukkit.getScheduler().runTaskTimer(this, this::tick, ticks, ticks);
-        getLogger().info("MiraEvents v" + getPluginMeta().getVersion() + " enabled with " + definitions.size() + " event definition(s).");
+        getLogger().info("ValkyriaEvents v" + getPluginMeta().getVersion() + " enabled with " + definitions.size() + " event definition(s).");
     }
 
     @Override
@@ -410,8 +410,8 @@ public final class MiraEventsPlugin extends JavaPlugin implements TabExecutor, M
     }
 
     private String key(String raw) { return raw == null ? "" : raw.toLowerCase(Locale.ROOT); }
-    private void msg(CommandSender sender, String raw) { sender.sendMessage(color(getConfig().getString("messages.prefix", "&5&lMira &8>> &r") + raw)); }
-    private void broadcast(String raw) { Bukkit.broadcastMessage(color("&5&lMira &8>> &r" + raw)); }
+    private void msg(CommandSender sender, String raw) { sender.sendMessage(color(getConfig().getString("messages.prefix", "&5&lValkyria &8>> &r") + raw)); }
+    private void broadcast(String raw) { Bukkit.broadcastMessage(color("&5&lValkyria &8>> &r" + raw)); }
     private String color(String raw) { return ChatColor.translateAlternateColorCodes('&', raw == null ? "" : raw); }
     private static List<String> match(String prefix, Collection<String> values) { String lower = prefix.toLowerCase(Locale.ROOT); return values.stream().filter(v -> v.toLowerCase(Locale.ROOT).startsWith(lower)).sorted().toList(); }
 
